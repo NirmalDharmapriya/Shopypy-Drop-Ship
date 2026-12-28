@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopypy.lk — Dropshipper Catalog</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #09090b;
+            --surface-color: #18181b;
+            --surface-elevated: #222226;
+            --surface-hover: #2a2a30;
+            --accent-color: #FF6600;
+            --accent-hover: #e65c00;
+            --success-color: #10b981;
+            --whatsapp-color: #25D366;
+            --whatsapp-hover: #128C7E;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --border-color: #303036;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-weight: 700;
+            transition: background-color 0.2s, color 0.2s, transform 0.1s, border-color 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        input, textarea, select {
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: rgba(24, 24, 27, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            gap: 14px;
+            z-index: 100;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .ds-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 102, 0, 0.15);
+            color: var(--accent-color);
+            border: 1px solid rgba(255, 102, 0, 0.4);
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-container {
+            display: flex;
+            flex: 1;
+            max-width: 460px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 10px 14px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px 0 0 6px;
+            font-size: 14px;
+        }
+
+        .search-container input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .search-container button {
+            padding: 10px 18px;
+            background-color: var(--accent-color);
+            color: #000;
+            border-radius: 0 6px 6px 0;
+            font-size: 14px;
+        }
+
+        .search-container button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-icon-container:hover {
+            border-color: var(--accent-color);
+        }
+
+        .cart-icon-container svg {
+            fill: var(--text-main);
+            width: 22px;
+            height: 22px;
+        }
+
+        .cart-badge {
+            background-color: var(--accent-color);
+            color: #000;
+            font-size: 12px;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Info Strip */
+        .info-strip {
+            background: linear-gradient(90deg, rgba(255, 102, 0, 0.12), rgba(16, 185, 129, 0.08));
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #e4e4e7;
+        }
+
+        .info-strip-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            align-items: center;
+        }
+
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-pill strong {
+            color: var(--accent-color);
+        }
+
+        .info-pill.warn strong {
+            color: var(--warning-color);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 16px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .filter-section label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .filter-section input,
+        .filter-section select {
+            padding: 8px 12px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .filter-section input {
+            width: 110px;
+        }
+
+        .filter-section button {
+            padding: 8px 14px;
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .filter-section button:hover {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .filter-section .btn-clear {
+            border-color: var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .filter-section .btn-clear:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+
+        .results-count {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Product Grid */
+        .main-container {
+            padding: 26px 5% 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: rgba(255, 102, 0, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background-color: #111113;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.68);
+            color: var(--text-main);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .slider-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        .img-counter {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.72);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .product-info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-code {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.4px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--accent-color);
+            font-weight: 800;
+        }
+
+        .price-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: block;
+            font-weight: 500;
+        }
+
+        .stock-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--success-color);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* Quantity & Summary */
+        .qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .qty-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            color: var(--accent-color);
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+        }
+
+        .qty-btn:hover { background: var(--surface-hover); }
+
+        .qty-input {
+            width: 38px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-weight: 700;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .btn-copy-item {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-copy-item:hover {
+            border-color: var(--accent-color);
+            color: var(--text-main);
+        }
+
+        .live-summary {
+            background: var(--bg-color);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            gap: 8px;
+        }
+
+        .summary-row.muted {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .summary-row.profit {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .summary-total {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            font-weight: 800;
+            color: var(--accent-color);
+            font-size: 15px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-add {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .btn-buy {
+            flex: 1;
+            padding: 10px;
+            background: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            color: #000;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn-buy:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        /* Cart Drawer */
+        .cart-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s ease;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background: var(--surface-color);
+            z-index: 1000;
+            transition: 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .cart-drawer.open { right: 0; }
+        .cart-drawer-overlay.open { opacity: 1; visibility: visible; }
+
+        .cart-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: transparent;
+            color: var(--text-main);
+            font-size: 26px;
+            line-height: 1;
+            padding: 2px 6px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .cart-item img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #111;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details { flex: 1; min-width: 0; }
+        .cart-item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .cart-item-price { color: var(--accent-color); font-weight: 700; font-size: 14px; }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .cart-qty-mini {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--bg-color);
+        }
+
+        .cart-qty-mini button {
+            width: 26px;
+            height: 26px;
+            background: transparent;
+            color: var(--accent-color);
+            font-size: 15px;
+        }
+
+        .cart-qty-mini span {
+            min-width: 26px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-remove {
+            color: var(--danger-color);
+            background: transparent;
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
+        .cart-footer {
+            padding: 18px 20px;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-color);
+            color: #000;
+            font-size: 15px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .btn-checkout:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .checkout-modal {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 580px;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-box {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .section-box.dropshipper-box {
+            border-color: rgba(255, 102, 0, 0.45);
+            background: rgba(255, 102, 0, 0.05);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        .req {
+            color: #ff4d4f;
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .field-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .field-error {
+            font-size: 12px;
+            color: #f87171;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        .checkout-item-pricing {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+
+        .checkout-item-pricing:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkout-item-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .checkout-item-base {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .price-input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .profit-chip {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 6px;
+            text-align: center;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .profit-chip.loss {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .cod-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--success-color);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn-cancel:hover {
+            background: var(--surface-hover);
+        }
+
+        .btn-preview {
+            flex: 2;
+            padding: 12px;
+            background: var(--accent-color);
+            color: #000;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn-preview:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-confirm {
+            flex: 2;
+            padding: 12px;
+            background: var(--whatsapp-color);
+            color: #052e16;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .btn-confirm:hover {
+            background: var(--whatsapp-hover);
+            color: #fff;
+        }
+
+        .btn-print {
+            padding: 12px 14px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn-print:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* Invoice Preview Sheet */
+        .invoice-modal {
+            max-width: 660px;
+        }
+
+        .invoice-paper {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .inv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+
+        .inv-brand-name {
+            font-size: 22px;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .inv-brand-sub {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 3px;
+        }
+
+        .inv-tag-wrap {
+            text-align: right;
+        }
+
+        .inv-tag {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ea580c;
+            letter-spacing: 1px;
+        }
+
+        .inv-meta {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        .inv-parties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .inv-party-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .inv-party-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .inv-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .inv-table th {
+            background: #0f172a;
+            color: #fff;
+            text-align: left;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .inv-table th.right,
+        .inv-table td.right {
+            text-align: right;
+        }
+
+        .inv-table th.center,
+        .inv-table td.center {
+            text-align: center;
+        }
+
+        .inv-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .inv-totals {
+            margin-left: auto;
+            width: 100%;
+            max-width: 280px;
+            font-size: 13px;
+        }
+
+        .inv-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            color: #334155;
+        }
+
+        .inv-total-row.grand {
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 2px solid #0f172a;
+            font-size: 17px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .inv-footer-note {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .inv-cod-pill {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* Internal Dropshipper Profit Banner (below white customer invoice, hidden when printing) */
+        .internal-profit-note {
+            margin-top: 14px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #d1fae5;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Payment Method & Bank Transfer */
+        .payment-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .payment-option {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .payment-option input[type="radio"] {
+            accent-color: var(--accent-color);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .payment-option.active {
+            border-color: var(--accent-color);
+            background: rgba(255, 102, 0, 0.1);
+        }
+
+        .payment-option small {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .bank-panel {
+            display: none;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .bank-panel.open {
+            display: block;
+        }
+
+        .bank-payable-box {
+            background: var(--bg-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .bank-payable-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .bank-payable-amount {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--accent-color);
+        }
+
+        .bank-info-grid {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .bank-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bank-info-row span {
+            color: var(--text-muted);
+        }
+
+        .bank-copy-btn {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .bank-copy-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .slip-upload-box {
+            background: var(--bg-color);
+            border: 1.5px dashed rgba(16, 185, 129, 0.55);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .slip-upload-box input[type="file"] {
+            width: 100%;
+            font-size: 12px;
+            color: #d4d4d8;
+            background: transparent;
+            border: none;
+            padding: 4px 0;
+        }
+
+        .slip-preview {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .slip-preview.visible {
+            display: flex;
+        }
+
+        .slip-preview img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: #111;
+            flex-shrink: 0;
+        }
+
+        .slip-pdf-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 6px;
+            background: rgba(239, 68, 68, 0.16);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .slip-meta {
+            flex: 1;
+            min-width: 0;
+            font-size: 12px;
+        }
+
+        .slip-name {
+            font-weight: 700;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .slip-size {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .inv-slip-box {
+            display: none;
+            margin-top: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 8px;
+            padding: 10px 14px;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #d1fae5;
+        }
+
+        .inv-slip-box.visible {
+            display: flex;
+        }
+
+        .inv-slip-box img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+        }
+
+        .wa-slip-hint {
+            display: none;
+            margin-top: 10px;
+            font-size: 11.5px;
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 6px;
+            padding: 8px 12px;
+            line-height: 1.45;
+        }
+
+        .wa-slip-hint.visible {
+            display: block;
+        }
+
+        .inv-cod-pill.bank {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #18181b;
+            color: #fff;
+            border: 1px solid var(--accent-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 2000;
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: var(--success-color);
+        }
+
+        .toast.error {
+            border-color: var(--danger-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 720px) {
+            header {
+                height: auto;
+                flex-wrap: wrap;
+                padding: 10px 4%;
+            }
+            body {
+                padding-top: 118px;
+            }
+            .search-container {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+            }
+            .form-row,
+            .inv-parties,
+            .price-input-grid,
+            .payment-toggle {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            .inv-header {
+                flex-direction: column;
+            }
+            .inv-tag-wrap {
+                text-align: left;
+            }
+            .modal-actions {
+                flex-wrap: wrap;
+            }
+            .modal-actions button {
+                flex: 1 1 100%;
+            }
+            .invoice-paper {
+                padding: 18px;
+            }
+            .results-count {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        /* Clean Print Mode (prints ONLY the Customer Invoice!) */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #invoiceModal,
+            #invoicePaper,
+            #invoicePaper * {
+                visibility: visible;
+            }
+            #invoiceModal {
+                position: fixed;
+                inset: 0;
+                background: #fff !important;
+                padding: 0;
+                opacity: 1 !important;
+            }
+            #invoiceModal .checkout-modal {
+                max-width: 100%;
+                max-height: none;
+                border: none;
+                background: #fff !important;
+                padding: 0;
+                overflow: visible;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #invoicePaper {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 20px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-group">
+            <div class="logo">SHOPYPY<span>.LK</span></div>
+            <span class="ds-badge">Dropship Catalog</span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search products or code (e.g. SP-01)...">
+            <button type="button" onclick="handleSearch()">Search</button>
+        </div>
+        <div class="header-actions">
+            <div class="cart-icon-container" onclick="toggleCart()" title="Open Cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+                <div class="cart-badge" id="cartBadge">0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dropshipper Info Strip -->
+    <div class="info-strip">
+        <div class="info-strip-items">
+            <span class="info-pill">🚚 Delivery Fee: <strong>Rs. 450.00</strong></span>
+            <span class="info-pill">💳 Payment: <strong>Cash on Delivery (COD)</strong></span>
+            <span class="info-pill warn">⚠️ Return Charge: <strong>Rs. 100.00</strong></span>
+            <span class="info-pill">📢 Ad Boost කරන්න කලින් <strong>Stock &amp; Current Price</strong> confirm කරගන්න</span>
+        </div>
+    </div>
+
+    <!-- Filter & Sort Section -->
+    <div class="filter-section">
+        <label for="minPrice">Base Price:</label>
+        <input type="number" id="minPrice" placeholder="Min Rs." min="0">
+        <input type="number" id="maxPrice" placeholder="Max Rs." min="0">
+        <select id="sortSelect" onchange="applyFilter()">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+        </select>
+        <button type="button" onclick="applyFilter()">Filter</button>
+        <button type="button" class="btn-clear" onclick="clearFilter()">Clear</button>
+        <span class="results-count" id="resultsCount">0 products</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Order Cart</h2>
+            <button type="button" class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="summary-row muted">
+                <span>Base Subtotal (Shopypy):</span>
+                <span id="cartSubtotal">Rs. 0.00</span>
+            </div>
+            <div class="summary-row muted">
+                <span>Delivery Fee:</span>
+                <span>Rs. 450.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Base Total (Cost + Delivery):</span>
+                <span id="cartTotal">Rs. 0.00</span>
+            </div>
+            <button type="button" class="btn-checkout" onclick="openCheckoutFromCart()">Proceed to Checkout &amp; Set Prices</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="checkout-modal">
+            <div class="modal-header">
+                <h2>Checkout Details</h2>
+                <button type="button" class="close-cart" onclick="closeCheckout()">&times;</button>
+            </div>
+
+            <div class="cod-badge" id="paymentStatusBadge">✓ Cash on Delivery (COD) Selected</div>
+
+            <form id="checkoutForm" onsubmit="openInvoicePreview(event)" novalidate>
+                <!-- Dropshipper Info (Mandatory) -->
+                <div class="section-title">1. Dropshipper Details (අනිවාර්යයි)</div>
+                <div class="section-box dropshipper-box">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dropshipperId">Dropshipper / Partner ID <span class="req">*</span></label>
+                            <input type="text" id="dropshipperId" required placeholder="e.g. DS-101">
+                            <div class="field-error" id="errDropshipperId">Please enter your Dropshipper ID.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dropshipperBusiness">Business / Page Name <span class="req">*</span></label>
+                            <input type="text" id="dropshipperBusiness" required placeholder="e.g. Lanka Deals Store">
+                            <div class="field-error" id="errDropshipperBusiness">Please enter your Business Name.</div>
+                        </div>
+                    </div>
+                    <div class="field-hint">Auto-saved for your next order. This Business Name appears on the customer invoice.</div>
+                </div>
+
+                <!-- Customer Selling Price (Drop Price) per Item -->
+                <div class="section-title">2. Customer Selling Price / Drop Price (අනිවාර්යයි)</div>
+                <div class="section-box" id="checkoutPricingList">
+                    <!-- Dynamic per-item selling price inputs -->
+                </div>
+
+                <!-- Live Profit & Cost Summary -->
+                <div class="live-summary" style="margin-bottom: 14px;">
+                    <div class="summary-row muted">
+                        <span>Shopypy Base Subtotal:</span>
+                        <span id="checkoutBaseSubtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Customer Items Subtotal:</span>
+                        <span id="checkoutSellSubtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="summary-row muted">
+                        <span>Delivery Fee (COD):</span>
+                        <span>Rs. 450.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Customer Total (COD Amount):</span>
+                        <span id="checkoutCustomerTotal">Rs. 0.00</span>
+                    </div>
+                    <div class="summary-row profit" style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-color);">
+                        <span>Your Estimated Commission / Profit:</span>
+                        <span id="checkoutProfitTotal">Rs. 0.00</span>
+                    </div>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="section-title">3. Customer Delivery Details (අනිවාර්යයි)</div>
+                <div class="section-box">
+                    <div class="form-group">
+                        <label for="checkoutName">Customer Full Name <span class="req">*</span></label>
+                        <input type="text" id="checkoutName" required placeholder="e.g. Kamal Perera">
+                        <div class="field-error" id="errCheckoutName">Please enter the customer's full name.</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkoutPhone">Phone Number 1 <span class="req">*</span></label>
+                            <input type="tel" id="checkoutPhone" required placeholder="07XXXXXXXX">
+                            <div class="field-error" id="errCheckoutPhone">Enter a valid phone number (e.g. 0771234567).</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkoutPhone2">Phone Number 2 <span class="req">*</span></label>
+                            <input type="tel" id="checkoutPhone2" required placeholder="07XXXXXXXX">
+                            <div class="field-error" id="errCheckoutPhone2">Enter a second contact number.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkoutCity">Nearest Town / City <span class="req">*</span></label>
+                            <input type="text" id="checkoutCity" required placeholder="e.g. Maharagama">
+                            <div class="field-error" id="errCheckoutCity">Please enter the nearest town/city.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkoutDistrict">District <span class="req">*</span></label>
+                            <select id="checkoutDistrict" required>
+                                <option value="">Select District</option>
+                            </select>
+                            <div class="field-error" id="errCheckoutDistrict">Please select a district.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkoutAddress">Full Delivery Address <span class="req">*</span></label>
+                        <textarea id="checkoutAddress" rows="2" required placeholder="House No, Street, Area / Landmark"></textarea>
+                        <div class="field-error" id="errCheckoutAddress">Please enter the full delivery address.</div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="section-title">4. Payment Method (අනිවාර්යයි)</div>
+                <div class="section-box">
+                    <div class="payment-toggle">
+                        <label class="payment-option active" id="optCOD" onclick="setPaymentMethod('COD')">
+                            <input type="radio" name="paymentMethod" value="COD" checked>
+                            <div>
+                                Cash on Delivery (COD)
+                                <small>භාණ්ඩය ලැබුණු පසු ගෙවීම</small>
+                            </div>
+                        </label>
+                        <label class="payment-option" id="optBank" onclick="setPaymentMethod('BANK')">
+                            <input type="radio" name="paymentMethod" value="BANK">
+                            <div>
+                                Bank Payment
+                                <small>Bank Transfer &amp; Slip Upload</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="bank-panel" id="bankPaymentSection">
+                        <div class="bank-payable-box">
+                            <div>
+                                <div class="bank-payable-label">Total Payable Now (Shopypy Base + Delivery)</div>
+                                <div style="font-size: 11px; color: var(--text-muted);" id="bankCustomerTotalHint">Customer Invoice Total: Rs. 0.00</div>
+                            </div>
+                            <div class="bank-payable-amount" id="bankPayableAmount">Rs. 0.00</div>
+                        </div>
+
+                        <div class="bank-info-grid">
+                            <div class="bank-info-row"><span>Bank:</span> <strong id="bankNameDisplay">People's Bank</strong></div>
+                            <div class="bank-info-row"><span>Account Name:</span> <strong id="bankAccNameDisplay">Shopypy (Update in settings)</strong></div>
+                            <div class="bank-info-row">
+                                <span>Account No:</span>
+                                <span>
+                                    <strong id="bankAccNoDisplay">000-0-000-0-0000000</strong>
+                                    <button type="button" class="bank-copy-btn" onclick="copyBankAccount()">Copy</button>
+                                </span>
+                            </div>
+                            <div class="bank-info-row"><span>Branch:</span> <strong id="bankBranchDisplay">Update Branch</strong></div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="bankSlipInput">Upload Bank Slip / Payment Statement <span class="req">*</span></label>
+                            <div class="slip-upload-box">
+                                <input type="file" id="bankSlipInput" accept="image/*,application/pdf" onchange="handleBankSlipChange(event)">
+                                <div class="field-hint">Accepted: JPG, PNG, PDF (Max 10 MB) — අනිවාර්යයෙන්ම slip එක attach කරන්න.</div>
+                            </div>
+                            <div class="field-error" id="errBankSlip">Please attach your bank payment slip / statement to continue.</div>
+
+                            <div class="slip-preview" id="bankSlipPreview">
+                                <div id="slipPreviewThumb"></div>
+                                <div class="slip-meta">
+                                    <div class="slip-name" id="slipFileName">slip.jpg</div>
+                                    <div class="slip-size" id="slipFileSize">0 KB</div>
+                                </div>
+                                <button type="button" class="btn-remove" onclick="removeBankSlip()">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeCheckout()">Cancel</button>
+                    <button type="submit" class="btn-preview">Preview Invoice &rarr;</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invoice Preview Modal -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="checkout-modal invoice-modal">
+            <div class="modal-header no-print">
+                <h2>Invoice Preview</h2>
+                <button type="button" class="close-cart" onclick="closeInvoiceModal()">&times;</button>
+            </div>
+
+            <!-- Customer-facing Invoice (NO wholesale cost or dropshipper profit shown!) -->
+            <div class="invoice-paper" id="invoicePaper">
+                <div class="inv-header">
+                    <div>
+                        <div class="inv-brand-name" id="invBusinessName">Business Name</div>
+                        <div class="inv-brand-sub">Partner ID: <strong id="invPartnerId">DS-000</strong></div>
+                    </div>
+                    <div class="inv-tag-wrap">
+                        <div class="inv-tag">INVOICE</div>
+                        <div class="inv-meta">
+                            Ref: <strong id="invRef">INV-0000</strong><br>
+                            Date: <span id="invDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inv-parties">
+                    <div class="inv-party-box">
+                        <div class="inv-party-title">Sold By</div>
+                        <strong id="invSellerName">Business Name</strong><br>
+                        Dropship Partner ID: <span id="invSellerId">DS-000</span><br>
+                        Payment: <span id="invSellerPayment">Cash on Delivery (COD)</span>
+                    </div>
+                    <div class="inv-party-box">
+                        <div class="inv-party-title">Deliver To (Customer)</div>
+                        <strong id="invCustName">Customer Name</strong><br>
+                        <span id="invCustAddress">Address</span><br>
+                        <span id="invCustTownDist">City, District</span><br>
+                        Tel: <span id="invCustPhones">07XXXXXXXX</span>
+                    </div>
+                </div>
+
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Item</th>
+                            <th class="center">Qty</th>
+                            <th class="right">Unit Price</th>
+                            <th class="right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invItemsBody"></tbody>
+                </table>
+
+                <div class="inv-totals">
+                    <div class="inv-total-row">
+                        <span>Subtotal:</span>
+                        <span id="invSubtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="inv-total-row">
+                        <span>Delivery Fee:</span>
+                        <span id="invDelivery">Rs. 450.00</span>
+                    </div>
+                    <div class="inv-total-row grand">
+                        <span>Total Amount:</span>
+                        <span id="invGrandTotal">Rs. 0.00</span>
+                    </div>
+                </div>
+
+                <div class="inv-footer-note">
+                    <span class="inv-cod-pill" id="invPaymentPill">Payment Method: Cash on Delivery (COD)</span>
+                    <span>Thank you for your order!</span>
+                </div>
+            </div>
+
+            <!-- Internal summary visible ONLY to dropshipper (hidden on Print) -->
+            <div class="internal-profit-note no-print">
+                <span>Shopypy Base Total (incl. Delivery): <strong id="invInternalBase">Rs. 0.00</strong></span>
+                <span>Your Estimated Commission: <strong id="invInternalProfit" style="color: #34d399;">Rs. 0.00</strong></span>
+            </div>
+
+            <!-- Internal Bank Slip Preview (hidden on Print) -->
+            <div class="inv-slip-box no-print" id="invSlipPreviewBox">
+                <div id="invSlipThumb"></div>
+                <div>
+                    <strong>✓ Bank Slip Attached:</strong> <span id="invSlipName">slip.jpg</span><br>
+                    <span style="color: #a7f3d0;">Send this slip along with your order message in WhatsApp.</span>
+                </div>
+            </div>
+
+            <div class="modal-actions no-print">
+                <button type="button" class="btn-cancel" onclick="backToCheckout()">&larr; Edit Details</button>
+                <button type="button" class="btn-print" onclick="printInvoice()">Print / PDF</button>
+                <button type="button" class="btn-print" onclick="copyOrderSummary()">Copy Text</button>
+                <button type="button" class="btn-confirm" onclick="confirmAndSendOrder()">Confirm &amp; Send WhatsApp</button>
+            </div>
+            <div class="wa-slip-hint no-print" id="waSlipHint">
+                📎 <strong>Bank Slip Tip:</strong> Mobile phones වල WhatsApp share menu එකෙන් order details + slip එක එකටම යවන්න පුළුවන්. Desktop WhatsApp Web වලදී message එක open වුණාම ඔයාගේ saved slip file එක ඒ chat එකට attach කරලා send කරන්න.
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // --- 1. Product Data (Duplicate ID 7 removed) ---
+        const products = [
+            {
+                id: 1,
+                code: "SP-01",
+                title: "Selfie Stick With Fill Light & Remote",
+                price: 850,
+                images: [
+                    "Product Images/Selfie Stick With Fill Light & Remote/1.jpg"
+
+                ]
+            },
+            {
+                id: 2,
+                code: "SP-02",
+                title: "5m RGB Light With Direct Current",
+                price: 1100,
+                images: [
+                    "Product Images/5m RGB Light With Direct Current/1.jpg"
+                ]
+            },
+            {
+                id: 3,
+                code: "SP-03",
+                title: "Inflatable Air Sofa With Foot Rest",
+                price: 3700,
+                images: [
+                    "Product Images/Inflatable Air Sofa With Foot Rest/1.jpg"
+                ]
+            },
+            {
+                id: 4,
+                code: "SP-04",
+                title: "Nima Electric Grinder",
+                price: 1400,
+                images: [
+                    "Product Images/Nima Electric Grinder/1.jpg"
+                ]
+            },
+            {
+                id: 5,
+                code: "SP-05",
+                title: "Moisturizing silicone foot socks",
+                price: 600,
+                images: [
+                    "Product Images/Moisturizing silicone foot socks/1.jpg"
+                ]
+            },
+            {
+                id: 6,
+                code: "SP-06",
+                title: "Portable Solar Work Light",
+                price: 1650,
+                images: [
+                    "Product Images/Portable Solar Work Light/1.jpg"
+                ]
+            },
+            {
+                id: 7,
+                code: "SP-07",
+                title: "Neon RGB Led Strip Light With Adapter And Remote - 5M",
+                price: 1750,
+                images: [
+                    "Product Images/Neon RGB Led Strip Light With Adapter And Remote - 5M/1.jpg"
+                ]
+            },
+            {
+                id: 8,
+                code: "SP-08",
+                title: "Massage Gun",
+                price: 1300,
+                images: [
+                    "Product Images/Massage Gun/1.jpg"
+                ]
+            },
+            {
+                id: 9,
+                code: "SP-09",
+                title: "OSK-701 Rechargeable Smart Scalp Massager",
+                price: 1550,
+                images: [
+                    "Product Images/OSK-701 Rechargeable Smart Scalp Massager/1.jpg"
+                ]
+            },
+            {
+                id: 10,
+                code: "SP-010",
+                title: "Speedy Chopper",
+                price: 900,
+                images: [
+                    "Product Images/Speedy Chopper/1.jpg"
+                ]
+            },
+            {
+                id: 11,
+                code: "SP-011",
+                title: "3M Nano Tape",
+                price: 250,
+                images: [
+                    "Product Images/3M Nano Tape/1.jpg"
+                ]
+            },
+            {
+                id: 12,
+                code: "SP-012",
+                title: "Mini Torch",
+                price: 400,
+                images: [
+                    "Product Images/Mini Torch/1.jpg"
+                ]
+            },
+            {
+                id: 13,
+                code: "SP-013",
+                title: "Y47 Cat Headset",
+                price: 1250,
+                images: [
+                    "Product Images/Y47 Cat Headset/1.jpg"
+                ]
+            },
+            {
+                id: 14,
+                code: "SP-014",
+                title: "Stents Bike Phone Holder - Handle",
+                price: 700,
+                images: [
+                    "Product Images/Stents Bike Phone Holder - Handle/1.jpg"
+                ]
+            },
+            {
+                id: 15,
+                code: "SP-015",
+                title: "5 Led Rechargeable Headlamp",
+                price: 670,
+                images: [
+                    "Product Images/5 Led Rechargeable Headlamp/1.jpg"
+                ]
+            },
+            {
+                id: 16,
+                code: "SP-016",
+                title: "Rockiya Strong Oily Glue",
+                price: 400,
+                images: [
+                    "Product Images/Rockiya Strong Oily Glue/1.jpg"
+                ]
+            }
+        ];
+
+        const SRI_LANKA_DISTRICTS = [
+            "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo",
+            "Galle", "Gampaha", "Hambantota", "Jaffna", "Kalutara",
+            "Kandy", "Kegalle", "Kilinochchi", "Kurunegala", "Mannar",
+            "Matale", "Matara", "Monaragala", "Mullaitivu", "Nuwara Eliya",
+            "Polonnaruwa", "Puttalam", "Ratnapura", "Trincomalee", "Vavuniya"
+        ];
+
+        // --- 2. Safe Storage Helpers ---
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        // --- 3. Global State & Bank Configuration ---
+        const DELIVERY_FEE = 450;
+        const WHATSAPP_NUMBER = "94741335605";
+
+        // Update your real Shopypy bank account details here:
+        const BANK_DETAILS = {
+            bankName: "People's Bank",
+            accountName: "TGL Niroshani",
+            accountNo: "218200170037737",
+            
+        };
+
+        let selectedPaymentMethod = 'COD'; // 'COD' | 'BANK'
+        let bankSlipFile = null;
+        let bankSlipDataUrl = null;
+
+        let cart = safeGetStorage('shopypy_cart', []);
+        let savedProfile = safeGetStorage('shopypy_ds_profile', { id: '', business: '' });
+        let checkoutMode = 'cart';
+        let activeOrderItems = []; // [{ id, code, title, price, qty, dropPrice }]
+        let pendingOrderPayload = null;
+        let toastTimer = null;
+
+        // --- 4. Utilities ---
+        const formatRs = (num) => {
+            const safeNum = Number.isFinite(num) ? num : 0;
+            return "Rs. " + safeNum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+
+        const escapeHtml = (str) => {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        };
+
+        const makeFallbackSvg = (title) => {
+            const label = String(title || "Product").slice(0, 22).replace(/[<>&"']/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+                <rect width="400" height="260" fill="#18181b"/>
+                <rect x="20" y="20" width="360" height="220" rx="12" fill="#222226" stroke="#303036" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="200" cy="108" r="28" fill="rgba(255,102,0,0.16)" stroke="#FF6600" stroke-width="2"/>
+                <path d="M188 114l8-10 7 8 5-6 6 8H188z" fill="#FF6600"/>
+                <text x="200" y="165" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+                <text x="200" y="188" font-family="Arial, sans-serif" font-size="12" fill="#a1a1aa" text-anchor="middle">Product Image Placeholder</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        };
+
+        function handleImgError(imgEl, title) {
+            imgEl.onerror = null;
+            imgEl.src = makeFallbackSvg(title);
+        }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = `toast show ${type}`;
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function generateOrderRef() {
+            const now = new Date();
+            const yy = String(now.getFullYear()).slice(-2);
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `SP-${yy}${mm}${dd}-${rand}`;
+        }
+
+        function populateDistricts() {
+            const sel = document.getElementById('checkoutDistrict');
+            SRI_LANKA_DISTRICTS.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                sel.appendChild(opt);
+            });
+        }
+
+        // --- 5. Product Grid Rendering ---
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            const countEl = document.getElementById('resultsCount');
+            countEl.innerText = `${items.length} product${items.length === 1 ? '' : 's'}`;
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 40px 0;">No products found matching your search/filter.</p>';
+                return;
+            }
+
+            items.forEach(product => {
+                const subtotal = product.price;
+                const total = subtotal + DELIVERY_FEE;
+                const hasMultiple = product.images.length > 1;
+                const safeTitle = escapeHtml(product.title);
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.id = product.id;
+
+                card.innerHTML = `
+                    <div class="image-slider">
+                        ${hasMultiple ? `<button type="button" class="slider-btn prev" onclick="changeImage(${product.id}, -1)">&#10094;</button>` : ''}
+                        <img id="img-${product.id}" src="${product.images[0]}" data-index="0" alt="${safeTitle}">
+                        ${hasMultiple ? `<button type="button" class="slider-btn next" onclick="changeImage(${product.id}, 1)">&#10095;</button>` : ''}
+                        ${hasMultiple ? `<span class="img-counter" id="img-counter-${product.id}">1 / ${product.images.length}</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-code">CODE: ${product.code}</div>
+                        <div class="product-title">${safeTitle}</div>
+                        <div class="price-row">
+                            <div class="product-price">
+                                <span class="price-label">Shopypy Base Price</span>
+                                ${formatRs(product.price)}
+                            </div>
+                            <span class="stock-tag">Confirm Stock</span>
+                        </div>
+
+                        <div class="qty-row">
+                            <div class="qty-wrapper">
+                                <button type="button" class="qty-btn" onclick="updateQty(${product.id}, -1)">-</button>
+                                <input type="text" id="qty-${product.id}" class="qty-input" value="1" readonly>
+                                <button type="button" class="qty-btn" onclick="updateQty(${product.id}, 1)">+</button>
+                            </div>
+                            <button type="button" class="btn-copy-item" onclick="copyProductInfo(${product.id})">Copy Info</button>
+                        </div>
+
+                        <div class="live-summary">
+                            <div class="summary-row muted">
+                                <span>Base Subtotal:</span>
+                                <span id="subtotal-${product.id}">${formatRs(subtotal)}</span>
+                            </div>
+                            <div class="summary-row muted">
+                                <span>Delivery Fee:</span>
+                                <span>${formatRs(DELIVERY_FEE)}</span>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span>Base Cost + Delivery:</span>
+                                <span id="total-${product.id}">${formatRs(total)}</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="button" class="btn-add" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button type="button" class="btn-buy" onclick="buyNow(${product.id})">Order Now</button>
+                        </div>
+                    </div>
+                `;
+
+                const imgEl = card.querySelector(`#img-${product.id}`);
+                imgEl.onerror = () => handleImgError(imgEl, product.title);
+
+                grid.appendChild(card);
+            });
+        }
+
+        function changeImage(productId, direction) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.images.length <= 1) return;
+
+            const imgEl = document.getElementById(`img-${productId}`);
+            let currentIndex = parseInt(imgEl.dataset.index, 10) || 0;
+            currentIndex = (currentIndex + direction + product.images.length) % product.images.length;
+
+            imgEl.onerror = () => handleImgError(imgEl, product.title);
+            imgEl.src = product.images[currentIndex];
+            imgEl.dataset.index = currentIndex;
+
+            const counterEl = document.getElementById(`img-counter-${productId}`);
+            if (counterEl) {
+                counterEl.innerText = `${currentIndex + 1} / ${product.images.length}`;
+            }
+        }
+
+        function updateQty(productId, change) {
+            const input = document.getElementById(`qty-${productId}`);
+            let currentVal = (parseInt(input.value, 10) || 1) + change;
+            if (currentVal < 1) currentVal = 1;
+            input.value = currentVal;
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const subtotal = product.price * currentVal;
+            document.getElementById(`subtotal-${productId}`).innerText = formatRs(subtotal);
+            document.getElementById(`total-${productId}`).innerText = formatRs(subtotal + DELIVERY_FEE);
+        }
+
+        function copyTextFallback(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+            }
+            return Promise.resolve(legacyCopy(text));
+        }
+
+        function legacyCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                // ignore
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyProductInfo(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const text = `${product.title} (${product.code})\nBase Price: ${formatRs(product.price)}\nDelivery Fee: ${formatRs(DELIVERY_FEE)}\nPayment: Cash on Delivery (COD)`;
+            copyTextFallback(text).then(() => {
+                showToast(`Copied "${product.title}" details!`, 'success');
+            });
+        }
+
+        // --- 6. Cart Management ---
+        function updateCartStorage() {
+            safeSetStorage('shopypy_cart', cart);
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').innerText = totalItems;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const qty = parseInt(document.getElementById(`qty-${productId}`).value, 10) || 1;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ id: product.id, code: product.code, title: product.title, price: product.price, images: product.images, qty });
+            }
+
+            updateCartStorage();
+            showToast(`Added ${qty}x ${product.title} to cart`, 'success');
+            if (!document.getElementById('cartDrawer').classList.contains('open')) {
+                toggleCart();
+            }
+        }
+
+        function adjustCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartStorage();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartStorage();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); text-align:center; margin-top:30px;">Your cart is empty. Add products to start an order.</p>';
+                document.getElementById('cartSubtotal').innerText = formatRs(0);
+                document.getElementById('cartTotal').innerText = formatRs(0);
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.qty;
+                const safeTitle = escapeHtml(item.title);
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <img src="${item.images[0]}" alt="${safeTitle}">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${safeTitle}</div>
+                        <div class="cart-item-price">${formatRs(item.price)} <span style="color: var(--text-muted); font-size: 11px; font-weight: 500;">(Base)</span></div>
+                        <div class="cart-item-controls">
+                            <div class="cart-qty-mini">
+                                <button type="button" onclick="adjustCartQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button type="button" onclick="adjustCartQty(${item.id}, 1)">+</button>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeFromCart(${item.id})">Remove</button>
+                        </div>
+                    </div>
+                `;
+                const imgEl = itemDiv.querySelector('img');
+                imgEl.onerror = () => handleImgError(imgEl, item.title);
+                container.appendChild(itemDiv);
+            });
+
+            document.getElementById('cartSubtotal').innerText = formatRs(subtotal);
+            document.getElementById('cartTotal').innerText = formatRs(subtotal + DELIVERY_FEE);
+        }
+
+        // --- 7. Checkout Modal ---
+        function buyNow(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const qty = parseInt(document.getElementById(`qty-${productId}`).value, 10) || 1;
+            checkoutMode = 'single';
+            activeOrderItems = [{
+                id: product.id,
+                code: product.code,
+                title: product.title,
+                price: product.price,
+                qty,
+                dropPrice: ''
+            }];
+            openCheckoutModal();
+        }
+
+        function openCheckoutFromCart() {
+            if (cart.length === 0) {
+                showToast("Your cart is empty! Add a product first.", 'error');
+                return;
+            }
+            checkoutMode = 'cart';
+            activeOrderItems = cart.map(item => ({
+                id: item.id,
+                code: item.code,
+                title: item.title,
+                price: item.price,
+                qty: item.qty,
+                dropPrice: ''
+            }));
+            toggleCart();
+            openCheckoutModal();
+        }
+
+        function openCheckoutModal() {
+            // Prefill saved dropshipper profile
+            if (savedProfile.id) {
+                document.getElementById('dropshipperId').value = savedProfile.id;
+            }
+            if (savedProfile.business) {
+                document.getElementById('dropshipperBusiness').value = savedProfile.business;
+            }
+
+            renderCheckoutPricingInputs();
+            recalculateCheckoutTotals();
+            clearValidationErrors();
+            document.getElementById('checkoutModal').classList.add('open');
+        }
+
+        function renderCheckoutPricingInputs() {
+            const container = document.getElementById('checkoutPricingList');
+            container.innerHTML = '';
+
+            activeOrderItems.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'checkout-item-pricing';
+                row.innerHTML = `
+                    <div class="checkout-item-head">
+                        <span>${escapeHtml(item.title)} (x${item.qty})</span>
+                        <span class="checkout-item-base">Base: ${formatRs(item.price)} / ea</span>
+                    </div>
+                    <div class="price-input-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="dropPrice-${idx}" style="font-size:12px;">Your Selling Price per Item (Rs.) <span class="req">*</span></label>
+                            <input type="number" id="dropPrice-${idx}" min="1" step="any" required placeholder="e.g. ${item.price + 500}" value="${item.dropPrice}" oninput="handleDropPriceChange(${idx}, this.value)">
+                            <div class="field-error" id="errDropPrice-${idx}">Enter selling price (&ge; Base Rs. ${item.price}).</div>
+                        </div>
+                        <div class="profit-chip" id="profitChip-${idx}">Profit: Rs. 0.00</div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function handleDropPriceChange(idx, val) {
+            activeOrderItems[idx].dropPrice = val;
+            recalculateCheckoutTotals();
+            const errEl = document.getElementById(`errDropPrice-${idx}`);
+            if (errEl) errEl.classList.remove('visible');
+        }
+
+        function recalculateCheckoutTotals() {
+            let baseSubtotal = 0;
+            let sellSubtotal = 0;
+
+            activeOrderItems.forEach((item, idx) => {
+                const baseTotal = item.price * item.qty;
+                baseSubtotal += baseTotal;
+
+                const parsedDrop = parseFloat(item.dropPrice);
+                const chip = document.getElementById(`profitChip-${idx}`);
+
+                if (Number.isFinite(parsedDrop) && parsedDrop > 0) {
+                    const lineSell = parsedDrop * item.qty;
+                    const lineProfit = lineSell - baseTotal;
+                    sellSubtotal += lineSell;
+
+                    if (chip) {
+                        chip.innerText = `Profit: ${formatRs(lineProfit)}`;
+                        chip.classList.toggle('loss', lineProfit < 0);
+                    }
+                } else {
+                    if (chip) {
+                        chip.innerText = `Enter Price`;
+                        chip.classList.remove('loss');
+                    }
+                }
+            });
+
+            const customerTotal = sellSubtotal > 0 ? sellSubtotal + DELIVERY_FEE : 0;
+            const totalProfit = sellSubtotal > 0 ? sellSubtotal - baseSubtotal : 0;
+
+            document.getElementById('checkoutBaseSubtotal').innerText = formatRs(baseSubtotal);
+            document.getElementById('checkoutSellSubtotal').innerText = formatRs(sellSubtotal);
+            document.getElementById('checkoutCustomerTotal').innerText = formatRs(customerTotal);
+            const profitEl = document.getElementById('checkoutProfitTotal');
+            profitEl.innerText = formatRs(totalProfit);
+            profitEl.style.color = totalProfit < 0 ? '#f87171' : 'var(--success-color)';
+
+            const bankPayableTotal = baseSubtotal + DELIVERY_FEE;
+            const bankAmtEl = document.getElementById('bankPayableAmount');
+            if (bankAmtEl) bankAmtEl.innerText = formatRs(bankPayableTotal);
+            const bankCustHint = document.getElementById('bankCustomerTotalHint');
+            if (bankCustHint) bankCustHint.innerText = `Customer Invoice Total: ${formatRs(customerTotal)}`;
+        }
+
+        function setPaymentMethod(method) {
+            selectedPaymentMethod = method === 'BANK' ? 'BANK' : 'COD';
+            const optCOD = document.getElementById('optCOD');
+            const optBank = document.getElementById('optBank');
+            const bankSection = document.getElementById('bankPaymentSection');
+            const statusBadge = document.getElementById('paymentStatusBadge');
+
+            optCOD.classList.toggle('active', selectedPaymentMethod === 'COD');
+            optBank.classList.toggle('active', selectedPaymentMethod === 'BANK');
+            optCOD.querySelector('input').checked = selectedPaymentMethod === 'COD';
+            optBank.querySelector('input').checked = selectedPaymentMethod === 'BANK';
+            bankSection.classList.toggle('open', selectedPaymentMethod === 'BANK');
+
+            if (selectedPaymentMethod === 'BANK') {
+                statusBadge.innerText = '🏦 Bank Payment Selected — Slip Upload Required';
+                statusBadge.style.color = '#38bdf8';
+                statusBadge.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+                statusBadge.style.background = 'rgba(56, 189, 248, 0.1)';
+            } else {
+                statusBadge.innerText = '✓ Cash on Delivery (COD) Selected';
+                statusBadge.style.color = '';
+                statusBadge.style.borderColor = '';
+                statusBadge.style.background = '';
+                setFieldError('errBankSlip', false);
+            }
+            recalculateCheckoutTotals();
+        }
+
+        function populateBankDetails() {
+            document.getElementById('bankNameDisplay').innerText = BANK_DETAILS.bankName;
+            document.getElementById('bankAccNameDisplay').innerText = BANK_DETAILS.accountName;
+            document.getElementById('bankAccNoDisplay').innerText = BANK_DETAILS.accountNo;
+            document.getElementById('bankBranchDisplay').innerText = BANK_DETAILS.branch;
+        }
+
+        function copyBankAccount() {
+            copyTextFallback(BANK_DETAILS.accountNo).then(() => {
+                showToast(`Copied Account No: ${BANK_DETAILS.accountNo}`, 'success');
+            });
+        }
+
+        function handleBankSlipChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const isValidType = file.type.startsWith('image/') || file.type === 'application/pdf';
+            if (!isValidType) {
+                showToast("Please upload an image (JPG/PNG) or PDF slip.", 'error');
+                event.target.value = '';
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast("File is too large. Please upload a file under 10 MB.", 'error');
+                event.target.value = '';
+                return;
+            }
+
+            bankSlipFile = file;
+            setFieldError('errBankSlip', false);
+
+            const kb = Math.round(file.size / 1024);
+            document.getElementById('slipFileName').innerText = file.name;
+            document.getElementById('slipFileSize').innerText = kb > 1024 ? `${(kb / 1024).toFixed(2)} MB` : `${kb} KB`;
+
+            const thumbWrap = document.getElementById('slipPreviewThumb');
+            thumbWrap.innerHTML = '';
+
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    bankSlipDataUrl = ev.target.result;
+                    const img = document.createElement('img');
+                    img.src = bankSlipDataUrl;
+                    img.alt = 'Bank Slip Preview';
+                    thumbWrap.innerHTML = '';
+                    thumbWrap.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                bankSlipDataUrl = null;
+                thumbWrap.innerHTML = '<div class="slip-pdf-icon">PDF</div>';
+            }
+
+            document.getElementById('bankSlipPreview').classList.add('visible');
+        }
+
+        function removeBankSlip() {
+            bankSlipFile = null;
+            bankSlipDataUrl = null;
+            const input = document.getElementById('bankSlipInput');
+            if (input) input.value = '';
+            document.getElementById('bankSlipPreview').classList.remove('visible');
+        }
+
+        function clearValidationErrors() {
+            document.querySelectorAll('.field-error').forEach(el => el.classList.remove('visible'));
+        }
+
+        function setFieldError(id, show) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('visible', show);
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('open');
+            clearValidationErrors();
+        }
+
+        // --- 8. Validate & Open Invoice Preview ---
+        function isValidPhone(val) {
+            const digits = val.replace(/\D/g, '');
+            return digits.length >= 9 && digits.length <= 12;
+        }
+
+        function openInvoicePreview(e) {
+            e.preventDefault();
+            clearValidationErrors();
+
+            const dsId = document.getElementById('dropshipperId').value.trim();
+            const dsBusiness = document.getElementById('dropshipperBusiness').value.trim();
+            const name = document.getElementById('checkoutName').value.trim();
+            const phone1 = document.getElementById('checkoutPhone').value.trim();
+            const phone2 = document.getElementById('checkoutPhone2').value.trim();
+            const city = document.getElementById('checkoutCity').value.trim();
+            const district = document.getElementById('checkoutDistrict').value.trim();
+            const address = document.getElementById('checkoutAddress').value.trim();
+
+            let hasError = false;
+
+            if (!dsId) { setFieldError('errDropshipperId', true); hasError = true; }
+            if (!dsBusiness) { setFieldError('errDropshipperBusiness', true); hasError = true; }
+            if (!name) { setFieldError('errCheckoutName', true); hasError = true; }
+            if (!isValidPhone(phone1)) { setFieldError('errCheckoutPhone', true); hasError = true; }
+            if (!isValidPhone(phone2)) { setFieldError('errCheckoutPhone2', true); hasError = true; }
+            if (!city) { setFieldError('errCheckoutCity', true); hasError = true; }
+            if (!district) { setFieldError('errCheckoutDistrict', true); hasError = true; }
+            if (!address) { setFieldError('errCheckoutAddress', true); hasError = true; }
+            if (selectedPaymentMethod === 'BANK' && !bankSlipFile) { setFieldError('errBankSlip', true); hasError = true; }
+
+            let baseSubtotal = 0;
+            let sellSubtotal = 0;
+
+            const preparedItems = activeOrderItems.map((item, idx) => {
+                const dropVal = parseFloat(item.dropPrice);
+                if (!Number.isFinite(dropVal) || dropVal < item.price) {
+                    setFieldError(`errDropPrice-${idx}`, true);
+                    hasError = true;
+                }
+                const lineBase = item.price * item.qty;
+                const lineSell = (Number.isFinite(dropVal) ? dropVal : 0) * item.qty;
+                baseSubtotal += lineBase;
+                sellSubtotal += lineSell;
+                return {
+                    ...item,
+                    unitDropPrice: Number.isFinite(dropVal) ? dropVal : 0,
+                    lineBase,
+                    lineSell
+                };
+            });
+
+            if (hasError) {
+                showToast("Please fill all required fields accurately.", 'error');
+                return;
+            }
+
+            // Save dropshipper profile for convenience next time
+            savedProfile = { id: dsId, business: dsBusiness };
+            safeSetStorage('shopypy_ds_profile', savedProfile);
+
+            const orderRef = generateOrderRef();
+            const orderDate = new Date().toLocaleDateString('en-LK', {
+                year: 'numeric', month: 'short', day: 'numeric'
+            });
+            const grandTotal = sellSubtotal + DELIVERY_FEE;
+            const totalProfit = sellSubtotal - baseSubtotal;
+
+            pendingOrderPayload = {
+                orderRef,
+                orderDate,
+                dsId,
+                dsBusiness,
+                name,
+                phone1,
+                phone2,
+                city,
+                district,
+                address,
+                items: preparedItems,
+                baseSubtotal,
+                sellSubtotal,
+                deliveryFee: DELIVERY_FEE,
+                grandTotal,
+                totalProfit,
+                paymentMethod: selectedPaymentMethod,
+                slipFileName: bankSlipFile ? bankSlipFile.name : null,
+                slipDataUrl: bankSlipDataUrl
+            };
+
+            renderInvoiceModal(pendingOrderPayload);
+            document.getElementById('checkoutModal').classList.remove('open');
+            document.getElementById('invoiceModal').classList.add('open');
+        }
+
+        function renderInvoiceModal(order) {
+            document.getElementById('invBusinessName').innerText = order.dsBusiness;
+            document.getElementById('invPartnerId').innerText = order.dsId;
+            document.getElementById('invSellerName').innerText = order.dsBusiness;
+            document.getElementById('invSellerId').innerText = order.dsId;
+            document.getElementById('invRef').innerText = order.orderRef;
+            document.getElementById('invDate').innerText = order.orderDate;
+
+            document.getElementById('invCustName').innerText = order.name;
+            document.getElementById('invCustAddress').innerText = order.address;
+            document.getElementById('invCustTownDist').innerText = `${order.city}, ${order.district}`;
+            document.getElementById('invCustPhones').innerText = `${order.phone1} / ${order.phone2}`;
+
+            const tbody = document.getElementById('invItemsBody');
+            tbody.innerHTML = '';
+            order.items.forEach((item, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td>${escapeHtml(item.title)}</td>
+                    <td class="center">${item.qty}</td>
+                    <td class="right">${formatRs(item.unitDropPrice)}</td>
+                    <td class="right"><strong>${formatRs(item.lineSell)}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('invSubtotal').innerText = formatRs(order.sellSubtotal);
+            document.getElementById('invDelivery').innerText = formatRs(order.deliveryFee);
+            document.getElementById('invGrandTotal').innerText = formatRs(order.grandTotal);
+
+            const isBank = order.paymentMethod === 'BANK';
+            const pill = document.getElementById('invPaymentPill');
+            const sellerPay = document.getElementById('invSellerPayment');
+            const slipBox = document.getElementById('invSlipPreviewBox');
+            const slipHint = document.getElementById('waSlipHint');
+
+            if (isBank) {
+                pill.innerText = 'Payment Method: Bank Transfer (Paid)';
+                pill.classList.add('bank');
+                sellerPay.innerText = 'Bank Transfer';
+                slipBox.classList.add('visible');
+                slipHint.classList.add('visible');
+                document.getElementById('invSlipName').innerText = order.slipFileName || 'Bank Slip';
+                const invThumb = document.getElementById('invSlipThumb');
+                invThumb.innerHTML = order.slipDataUrl
+                    ? `<img src="${order.slipDataUrl}" alt="Slip">`
+                    : `<div class="slip-pdf-icon" style="width:44px;height:44px;font-size:10px;">PDF</div>`;
+            } else {
+                pill.innerText = 'Payment Method: Cash on Delivery (COD)';
+                pill.classList.remove('bank');
+                sellerPay.innerText = 'Cash on Delivery (COD)';
+                slipBox.classList.remove('visible');
+                slipHint.classList.remove('visible');
+            }
+
+            // Internal summary (hidden when printing!)
+            document.getElementById('invInternalBase').innerText = formatRs(order.baseSubtotal + order.deliveryFee);
+            document.getElementById('invInternalProfit').innerText = formatRs(order.totalProfit);
+        }
+
+        function backToCheckout() {
+            document.getElementById('invoiceModal').classList.remove('open');
+            document.getElementById('checkoutModal').classList.add('open');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').classList.remove('open');
+        }
+
+        function printInvoice() {
+            window.print();
+        }
+
+        function buildWhatsAppMessage(order) {
+            let msg = `*📦 New Dropship Order — Shopypy*\n`;
+            msg += `Ref: ${order.orderRef} | Date: ${order.orderDate}\n\n`;
+
+            msg += `*🏷️ Dropshipper Details:*\n`;
+            msg += `Partner ID: ${order.dsId}\n`;
+            msg += `Business Name: ${order.dsBusiness}\n\n`;
+
+            msg += `*👤 Customer Details:*\n`;
+            msg += `Name: ${order.name}\n`;
+            msg += `Phone 1: ${order.phone1}\n`;
+            msg += `Phone 2: ${order.phone2}\n`;
+            msg += `City: ${order.city}\n`;
+            msg += `District: ${order.district}\n`;
+            msg += `Address: ${order.address}\n\n`;
+
+            msg += `*🛒 Order Items (Customer Price):*\n`;
+            order.items.forEach(item => {
+                msg += `▪️ ${item.title} [${item.code}] (x${item.qty})\n`;
+                msg += `   Drop Price: ${formatRs(item.unitDropPrice)} × ${item.qty} = ${formatRs(item.lineSell)}\n`;
+                msg += `   (Base: ${formatRs(item.price)} × ${item.qty} = ${formatRs(item.lineBase)})\n`;
+            });
+
+            msg += `\n*💰 Totals:*\n`;
+            msg += `Customer Subtotal: ${formatRs(order.sellSubtotal)}\n`;
+            msg += `Delivery Fee: ${formatRs(order.deliveryFee)}\n`;
+            msg += `*Customer COD Total: ${formatRs(order.grandTotal)}*\n`;
+            msg += `Shopypy Base Total (incl. Delivery): ${formatRs(order.baseSubtotal + order.deliveryFee)}\n`;
+            msg += `*Dropshipper Commission: ${formatRs(order.totalProfit)}*\n\n`;
+            if (order.paymentMethod === 'BANK') {
+                msg += `🏦 Payment: *Bank Payment (Bank Transfer)*\n`;
+                msg += `Paid to Shopypy (Base + Delivery): *${formatRs(order.baseSubtotal + order.deliveryFee)}*\n`;
+                msg += `Bank Slip Attached: ${order.slipFileName || 'Yes'}`;
+            } else {
+                msg += `💳 Payment: *Cash on Delivery (COD)*`;
+            }
+            return msg;
+        }
+
+        function copyOrderSummary() {
+            if (!pendingOrderPayload) return;
+            const msg = buildWhatsAppMessage(pendingOrderPayload);
+            copyTextFallback(msg).then(() => {
+                showToast("Order summary copied to clipboard!", 'success');
+            });
+        }
+
+        async function confirmAndSendOrder() {
+            if (!pendingOrderPayload) return;
+            const msg = buildWhatsAppMessage(pendingOrderPayload);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            const isBank = pendingOrderPayload.paymentMethod === 'BANK';
+            const fileToShare = isBank ? bankSlipFile : null;
+
+            const finalizeReset = () => {
+                if (checkoutMode === 'cart') {
+                    cart = [];
+                    updateCartStorage();
+                }
+                closeInvoiceModal();
+                document.getElementById('checkoutForm').reset();
+                removeBankSlip();
+                setPaymentMethod('COD');
+            };
+
+            // On mobile devices supporting Web Share API with files, share slip + order text directly!
+            if (fileToShare && navigator.canShare && navigator.canShare({ files: [fileToShare] })) {
+                try {
+                    await navigator.share({
+                        title: `Shopypy Order ${pendingOrderPayload.orderRef}`,
+                        text: msg,
+                        files: [fileToShare]
+                    });
+                    finalizeReset();
+                    showToast("Order & Bank Slip shared!", 'success');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    // Fall back to WhatsApp URL below
+                }
+            }
+
+            finalizeReset();
+            if (isBank) {
+                showToast("WhatsApp opening — please attach your saved bank slip image/PDF in the chat!", 'info');
+            } else {
+                showToast("Opening WhatsApp with your order & invoice summary...", 'success');
+            }
+            window.open(whatsappURL, '_blank');
+        }
+
+        // --- 9. Filtering, Sorting & Search ---
+        function applyFilter() {
+            const min = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxRaw = document.getElementById('maxPrice').value;
+            const max = maxRaw === '' ? Infinity : (parseFloat(maxRaw) || Infinity);
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const sort = document.getElementById('sortSelect').value;
+
+            let filtered = products.filter(p => {
+                const matchPrice = p.price >= min && p.price <= max;
+                const matchQuery = !query ||
+                    p.title.toLowerCase().includes(query) ||
+                    p.code.toLowerCase().includes(query);
+                return matchPrice && matchQuery;
+            });
+
+            if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (sort === 'name-asc') filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+            renderProducts(filtered);
+        }
+
+        function clearFilter() {
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            renderProducts(products);
+        }
+
+        function handleSearch() {
+            applyFilter();
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') handleSearch();
+        });
+
+        // --- 10. Initialization ---
+        window.onload = () => {
+            populateDistricts();
+            populateBankDetails();
+            renderProducts(products);
+            updateCartBadge();
+            renderCartDrawer();
+        };
+    </script>
+</body>
+</html>
